@@ -81,3 +81,24 @@ h2 { font: 800 clamp(1.9rem, 4.2vw, 4rem)/1.05 var(--display); letter-spacing: -
   }
 }
 @keyframes close { from { transform: scale(3); opacity: 0; } }
+
+/* size limits: change these numbers to taste */
+:root {
+  --page: 1100px;
+  --edge: max(clamp(20px, 5vw, 80px), (100vw - var(--page)) / 2);
+}
+h1 { font-size: min(8.6vw, 112px); }
+h2 { font-size: clamp(1.9rem, 4.2vw, 3.4rem); }
+section { padding-top: clamp(64px, 9vw, 110px); padding-bottom: clamp(64px, 9vw, 110px); }
+
+.kpop img { width: auto; max-width: 100%; max-height: min(85vh, 850px); }
+
+.strip { margin: 48px var(--edge) 0; }
+.strip img { width: auto; max-width: min(100%, 900px); max-height: 85vh; }
+
+@media (min-width: 800px) {
+  .kpop, .hack { column-gap: min(5vw, 64px); }
+  .kpop { grid-template-columns: 1fr 1fr; }
+  .kpop img { justify-self: end; }
+  .beanie { width: 110%; margin-left: -10%; }
+}
